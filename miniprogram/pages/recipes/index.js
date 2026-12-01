@@ -14,6 +14,19 @@ Page({
     recipeCards: [],
   },
 
+  onLoad() {
+    this._unsubSync = storage.onSyncUpdate(() => {
+      this.loadRecipes();
+    });
+  },
+
+  onUnload() {
+    if (this._unsubSync) {
+      this._unsubSync();
+      this._unsubSync = null;
+    }
+  },
+
   onShow() {
     this.loadRecipes();
   },

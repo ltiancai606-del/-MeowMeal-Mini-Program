@@ -4,7 +4,7 @@ Page({
   data: {
     statusBarHeight: 20,
     navBarHeight: 44,
-    user: { nickname: '铲屎官', daysUsed: 1 },
+    user: { nickname: '铲屎官', daysUsed: 1, shortId: '' },
     cats: [],
     selectedCatId: '',
     activeCat: null,
@@ -26,6 +26,16 @@ Page({
 
   onLoad() {
     this.initNavBarMetrics();
+    this._unsubSync = storage.onSyncUpdate(() => {
+      this.loadData();
+    });
+  },
+
+  onUnload() {
+    if (this._unsubSync) {
+      this._unsubSync();
+      this._unsubSync = null;
+    }
   },
 
   onShow() {
@@ -249,6 +259,19 @@ Page({
 
   onGoSupplements() {
     wx.navigateTo({ url: '/pages/nutrition/index?type=supplements' });
+  },
+
+  onCopyShortId() {
+    const shortId = this.data.user && this.data.user.shortId;
+    if (!shortId) return;
+    if (wx.setClipboardData) {
+      wx.setClipboardData({
+        data: String(shortId),
+        success: () => {
+          wx.showToast({ title: `已复制 ID: ${shortId}`, icon: 'none' });
+        },
+      });
+    }
   },
 
   noop() {},

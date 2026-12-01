@@ -35,6 +35,19 @@ Page({
     pickerIngredients: [],
   },
 
+  onLoad() {
+    this._unsubSync = storage.onSyncUpdate(() => {
+      this.loadInventory();
+    });
+  },
+
+  onUnload() {
+    if (this._unsubSync) {
+      this._unsubSync();
+      this._unsubSync = null;
+    }
+  },
+
   onShow() {
     this.loadInventory();
   },

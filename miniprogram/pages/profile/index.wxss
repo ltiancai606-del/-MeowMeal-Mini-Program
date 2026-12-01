@@ -103,8 +103,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 24rpx;
-  padding: 24rpx 28rpx 28rpx;
+  gap: 22rpx;
+  padding: 24rpx 28rpx 18rpx;
 }
 
 .p-card {
@@ -515,6 +515,18 @@
   color: #059669;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.user-id-corner {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 8rpx;
+}
+
+.user-id-text {
+  font-size: 22rpx;
+  color: #A8A29E;
+  letter-spacing: 0.5rpx;
 }
 
 .form-item {

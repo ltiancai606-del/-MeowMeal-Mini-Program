@@ -15,6 +15,16 @@ Page({
 
   onLoad() {
     this.initNavBarMetrics();
+    this._unsubSync = storage.onSyncUpdate(() => {
+      this.refreshData();
+    });
+  },
+
+  onUnload() {
+    if (this._unsubSync) {
+      this._unsubSync();
+      this._unsubSync = null;
+    }
   },
 
   onShow() {

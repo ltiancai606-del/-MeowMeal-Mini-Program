@@ -147,6 +147,10 @@
         </view>
         <text class="std-badge">已对齐</text>
       </view>
+
+      <view wx:if="{{user.shortId}}" class="user-id-corner" bindtap="onCopyShortId">
+        <text class="user-id-text">ID: {{user.shortId}} · 点击复制</text>
+      </view>
     </view>
   </view>
 
